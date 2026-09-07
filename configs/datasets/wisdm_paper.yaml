@@ -1,0 +1,16 @@
+# Paper configuration. This does not create, filter or rename any data.
+# The existing WISDM directory must actually contain the 72-client split.
+data:
+  dataset: WISDM
+  num_classes: 18
+  num_clients: 72
+  data_root: null
+model:
+  model: AdaMaskVIB1DCNN
+  sensor_channels: 6
+training:
+  local_epochs: 1
+  join_ratio: 0.2
+evaluation:
+  paper_table: wisdm
+  paper_partition: natural

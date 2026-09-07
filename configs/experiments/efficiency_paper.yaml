@@ -1,0 +1,15 @@
+schema_version: 1
+name: efficiency_paper
+runner: efficiency
+description: Current-paper efficiency definition, seven methods and three explicitly chosen reproduction seeds
+provenance:
+  source: 2027_TMC_HetFed_Su.pdf, experimental setup and Table IV
+  status: fresh reproduction protocol; original paper seed IDs and numerical results remain unverified
+launcher:
+  protocol: configs/protocols/efficiency_paper.json
+  methods: all
+  seeds: "0,1,2"
+  device: cuda
+  gpu_map: ""
+  max_parallel: 8
+  timeout_hours: 24

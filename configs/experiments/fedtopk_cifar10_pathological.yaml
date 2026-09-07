@@ -1,0 +1,5 @@
+extends:
+  - fedtsi_cifar10_pathological.yaml
+  - ../methods/fedtopk.yaml
+name: fedtopk_cifar10_pathological
+description: Generate a seed-specific budget with prepare-topk before execution

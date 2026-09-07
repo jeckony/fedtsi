@@ -1,0 +1,5 @@
+method:
+  algorithm: FedAvg
+  vib_latent_dim: 64
+evaluation:
+  paper_variant: FedAvg

@@ -1,0 +1,11 @@
+extends:
+  - ../base.yaml
+  - ../datasets/cifar100_pathological.yaml
+  - ../methods/fedproto.yaml
+name: fedproto_cifar100_pathological
+description: fedproto on cifar100_pathological; explicit existing implementation settings
+model:
+  model: PaperCNN
+provenance:
+  source: Existing repository implementation and protocol defaults
+  status: Runnable reproduction configuration; original baseline-specific hyperparameters and numerical results remain to be verified

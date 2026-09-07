@@ -1,0 +1,8 @@
+extends: fedtsi_cifar100_dirichlet.yaml
+name: ablation_zero_fill_cifar100_dirichlet
+description: Zero-fill aggregation under the common CIFAR-100 Dirichlet protocol
+method:
+  vib_ablation: zero_fill
+evaluation:
+  paper_table: ablation
+  paper_variant: Zero-fill aggregation

@@ -1,0 +1,6 @@
+extends: fedtsi.yaml
+method:
+  vib_ablation: magnitude_topk
+  vib_budget_manifest: null
+evaluation:
+  paper_variant: FedTopK

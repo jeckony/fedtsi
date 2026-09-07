@@ -1,0 +1,5 @@
+extends: fedtsi.yaml
+method:
+  vib_ablation: no_participation
+evaluation:
+  paper_variant: Dense Semantic

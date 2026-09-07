@@ -1,0 +1,11 @@
+extends:
+  - ../base.yaml
+  - ../datasets/cifar100_pathological.yaml
+  - ../methods/dense_semantic.yaml
+name: dense_semantic_cifar100_pathological
+description: dense_semantic on cifar100_pathological; explicit existing implementation settings
+model:
+  model: AdaMaskVIBCNN
+provenance:
+  source: Existing repository implementation and protocol defaults
+  status: Runnable reproduction configuration; original baseline-specific hyperparameters and numerical results remain to be verified

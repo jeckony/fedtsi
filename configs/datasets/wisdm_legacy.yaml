@@ -1,0 +1,3 @@
+extends: wisdm_paper.yaml
+data:
+  num_clients: 102

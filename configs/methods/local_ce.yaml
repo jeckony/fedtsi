@@ -1,0 +1,5 @@
+method:
+  algorithm: Local
+  vib_latent_dim: 64
+evaluation:
+  paper_variant: Local-CE

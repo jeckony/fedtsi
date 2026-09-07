@@ -1,0 +1,23 @@
+schema_version: 1
+name: heterogeneity_paper
+seeds: [0, 1, 2]
+methods:
+  - key: local_ce
+    config: ../experiments/local_ce_mixed_cifar100_dirichlet.yaml
+  - key: fedproto
+    config: ../experiments/fedproto_mixed_cifar100_dirichlet.yaml
+  - key: fedgh
+    config: ../experiments/fedgh_mixed_cifar100_dirichlet.yaml
+  - key: fedtgp
+    config: ../experiments/fedtgp_mixed_cifar100_dirichlet.yaml
+  - key: tinyproto_ft
+    config: ../experiments/tinyproto_ft_mixed_cifar100_dirichlet.yaml
+  - key: fedtopo
+    config: ../experiments/fedtopo_mixed_cifar100_dirichlet.yaml
+  - key: fedtopk
+    config: ../experiments/fedtopk_mixed_cifar100_dirichlet.yaml
+    budget_source: fedtsi
+  - key: dense_semantic
+    config: ../experiments/dense_semantic_mixed_cifar100_dirichlet.yaml
+  - key: fedtsi
+    config: ../experiments/fedtsi_mixed_cifar100_dirichlet.yaml

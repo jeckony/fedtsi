@@ -1,0 +1,30 @@
+method:
+  algorithm: FedAdaMaskVIB
+  vib_latent_dim: 64
+  vib_beta: 0.0001
+  vib_gate_lambda: 0.01
+  vib_mask_threshold: 1.0
+  vib_gate_learning_rate: 0.001
+  vib_latent_learning_rate: 0.01
+  vib_logvar_learning_rate: 0.01
+  vib_sgd_momentum: 0.9
+  vib_weight_decay: 0.0005
+  vib_gate_steps: 1
+  vib_benefit_estimator: signed_ema
+  vib_benefit_momentum: 0.9
+  vib_proto_min_samples: 1.0
+  vib_proto_min_clients: 1
+  vib_proto_momentum: 0.9
+  vib_gate_init: 0.95
+  vib_logvar_init: -4.0
+  vib_pa_warmup_rounds: 0
+  vib_pa_anneal_rounds: 20
+  vib_gate_warmup_rounds: 20
+  vib_gate_anneal_rounds: 40
+  vib_mask_warmup_rounds: 40
+  vib_mask_anneal_rounds: 20
+  vib_schedule_clock: global
+  vib_ablation: full
+  vib_coordinate_permutation: identity
+evaluation:
+  paper_variant: FedTSI

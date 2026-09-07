@@ -1,0 +1,6 @@
+# Install the matching torch/torchvision pair first; see docs/ENVIRONMENT.md.
+PyYAML>=6.0,<7
+numpy>=1.26,<2.1
+scipy>=1.11,<1.14
+scikit-learn>=1.4,<1.7
+matplotlib>=3.8,<3.10

@@ -1,0 +1,4 @@
+model:
+  paper_arch_manifest: configs/models/mixed_backbones_20.json
+evaluation:
+  paper_table: heterogeneity

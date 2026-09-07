@@ -1,0 +1,9 @@
+data:
+  dataset: Cifar10_practical
+  num_classes: 10
+  num_clients: 20
+  data_root: null
+model:
+  model: AdaMaskVIBCNN
+evaluation:
+  paper_partition: practical

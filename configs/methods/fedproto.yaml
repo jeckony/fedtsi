@@ -1,0 +1,6 @@
+method:
+  algorithm: FedProto
+  vib_latent_dim: 64
+  lamda: 1.0
+evaluation:
+  paper_variant: FedProto

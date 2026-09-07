@@ -1,0 +1,24 @@
+schema_version: 1
+runner: training
+runtime:
+  device: cuda
+  device_id: "0"
+  seed: 0
+  deterministic: true
+  threads: 4
+training:
+  global_rounds: 200
+  local_epochs: 2
+  batch_size: 64
+  local_learning_rate: 0.01
+  join_ratio: 0.5
+  eval_gap: 1
+  auto_break: false
+  learning_rate_decay: false
+  baseline_sgd_momentum: 0.9
+  baseline_weight_decay: 0.0005
+  baseline_head_learning_rate: 0.01
+evaluation:
+  paper_protocol: true
+  paper_table: main
+  paper_calibration_bins: 15

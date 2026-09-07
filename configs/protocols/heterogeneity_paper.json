@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "heterogeneity_paper",
+  "provenance": "Fresh three-seed reproduction of the current manuscript; historical tuning and seed IDs are unavailable",
+  "dataset": {
+    "name": "Cifar100_practical",
+    "partition": "dir",
+    "dirichlet_alpha": 0.1,
+    "num_classes": 100,
+    "num_clients": 20,
+    "train_ratio": 0.8,
+    "validation_ratio": 0.1,
+    "test_ratio": 0.1,
+    "partition_seed": 0,
+    "minimum_client_samples": 80
+  },
+  "training": {
+    "global_rounds": 200,
+    "local_epochs": 2,
+    "batch_size": 64,
+    "local_learning_rate": 0.01,
+    "join_ratio": 0.5,
+    "eval_gap": 1,
+    "vib_latent_dim": 64
+  },
+  "reproduction_seeds": [0, 1, 2]
+}

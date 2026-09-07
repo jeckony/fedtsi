@@ -1,0 +1,5 @@
+extends:
+  - fedtsi_cifar10_dirichlet.yaml
+  - ../methods/fedtopk.yaml
+name: fedtopk_cifar10_dirichlet
+description: Generate a seed-specific budget with prepare-topk before execution

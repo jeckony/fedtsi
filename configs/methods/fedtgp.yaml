@@ -1,0 +1,8 @@
+method:
+  algorithm: FedTGP
+  vib_latent_dim: 64
+  lamda: 10.0
+  server_epochs: 100
+  margin_threshold: 100.0
+evaluation:
+  paper_variant: FedTGP

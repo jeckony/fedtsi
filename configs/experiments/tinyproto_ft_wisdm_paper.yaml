@@ -1,0 +1,11 @@
+extends:
+  - ../base.yaml
+  - ../datasets/wisdm_paper.yaml
+  - ../methods/tinyproto_ft.yaml
+name: tinyproto_ft_wisdm_paper
+description: tinyproto_ft on wisdm_paper; explicit existing implementation settings
+model:
+  model: Paper1DCNN
+provenance:
+  source: Existing repository implementation and protocol defaults
+  status: Runnable reproduction configuration; original baseline-specific hyperparameters and numerical results remain to be verified

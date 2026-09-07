@@ -1,0 +1,11 @@
+extends:
+  - ../base.yaml
+  - ../datasets/cifar100_dirichlet.yaml
+  - ../methods/fedgh.yaml
+name: fedgh_cifar100_dirichlet
+description: fedgh on cifar100_dirichlet; explicit existing implementation settings
+model:
+  model: PaperCNN
+provenance:
+  source: Existing repository implementation and protocol defaults
+  status: Runnable reproduction configuration; original baseline-specific hyperparameters and numerical results remain to be verified

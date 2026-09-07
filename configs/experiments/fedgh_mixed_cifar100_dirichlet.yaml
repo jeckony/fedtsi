@@ -1,0 +1,5 @@
+extends:
+  - fedgh_cifar100_dirichlet.yaml
+  - ../models/heterogeneity.yaml
+name: fedgh_mixed_cifar100_dirichlet
+description: fedgh with 7 CNN, 7 Light-CNN and 6 ResNet-18 clients; fresh reproduction

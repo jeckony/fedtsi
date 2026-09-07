@@ -1,0 +1,14 @@
+schema_version: 1
+name: efficiency_legacy
+runner: efficiency
+description: Preserved seven-method efficiency comparison, seed 0 (historical threshold)
+provenance:
+  source: table3/protocol.json at refactoring start
+  status: historical protocol differs from the current manuscript; see docs/REPRODUCIBILITY.md
+launcher:
+  methods: all
+  seeds: "0"
+  device: cuda
+  gpu_map: ""
+  max_parallel: 8
+  timeout_hours: 24

@@ -1,0 +1,10 @@
+method:
+  algorithm: FedTopo
+  vib_latent_dim: 64
+  lamda: 1.0
+  topology_scale: 1.0
+  topology_topk: 3
+  topology_warmup_rounds: 3
+  relation_ema: 0.7
+evaluation:
+  paper_variant: FedTopo

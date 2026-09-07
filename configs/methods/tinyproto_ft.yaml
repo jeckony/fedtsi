@@ -1,0 +1,11 @@
+method:
+  algorithm: TinyProto-FT
+  vib_latent_dim: 64
+  lamda: 1.0
+  server_epochs: 100
+  margin_threshold: 100.0
+  cps_dimension: 32
+  cps_mask_seed: 2026
+  aps_scale: 0.0015
+evaluation:
+  paper_variant: TinyProto-FT

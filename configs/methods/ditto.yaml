@@ -1,0 +1,9 @@
+# Fresh reproduction setting; historical tuning records are unavailable.
+# Personalized optimization uses training.local_learning_rate in this code.
+method:
+  algorithm: Ditto
+  vib_latent_dim: 64
+  mu: 0.1
+  plocal_epochs: 1
+evaluation:
+  paper_variant: Ditto

@@ -1,0 +1,7 @@
+extends: fedgh_wisdm_paper.yaml
+name: fedgh_cm_wisdm_paper
+description: WISDM FedGH with client capacity within 1% of FedTSI, including gates
+model:
+  model: PaperCapacityMatched1DCNN
+evaluation:
+  paper_variant: FedGH-CM

@@ -1,0 +1,9 @@
+extends:
+  - ../base.yaml
+  - ../datasets/cifar10_dirichlet.yaml
+  - ../methods/fedtsi.yaml
+name: fedtsi_cifar10_dirichlet
+description: FedTSI on cifar10 dirichlet; one explicitly selected seed per run
+provenance:
+  source: 2027_TMC_HetFed_Su.pdf and existing rerun configuration
+  status: configuration extracted; full real-data numerical reproduction pending

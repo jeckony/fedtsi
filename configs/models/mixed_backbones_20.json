@@ -1,0 +1,8 @@
+{
+  "description": "Table II: client IDs 0-6 CNN, 7-13 Light-CNN, 14-19 ResNet-18. Fixed across methods.",
+  "clients": [
+    "cnn", "cnn", "cnn", "cnn", "cnn", "cnn", "cnn",
+    "light-cnn", "light-cnn", "light-cnn", "light-cnn", "light-cnn", "light-cnn", "light-cnn",
+    "resnet18", "resnet18", "resnet18", "resnet18", "resnet18", "resnet18"
+  ]
+}

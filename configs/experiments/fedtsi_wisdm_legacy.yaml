@@ -1,0 +1,9 @@
+extends:
+  - ../base.yaml
+  - ../datasets/wisdm_legacy.yaml
+  - ../methods/fedtsi.yaml
+name: fedtsi_wisdm_legacy
+description: FedTSI on wisdm legacy; one explicitly selected seed per run
+provenance:
+  source: 2027_TMC_HetFed_Su.pdf and existing rerun configuration
+  status: configuration extracted; full real-data numerical reproduction pending

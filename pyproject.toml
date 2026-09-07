@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedtsi"
+version = "0.1.0"
+description = "Sparse Task-Semantic Interface for Model-Heterogeneous Federated Learning"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "PyYAML>=6.0,<7",
+  "numpy>=1.26,<2.1",
+  "scipy>=1.11,<1.14",
+  "scikit-learn>=1.4,<1.7",
+  "matplotlib>=3.8,<3.10",
+  "torch>=2.6,<2.9",
+  "torchvision>=0.21,<0.24",
+]
+
+[project.optional-dependencies]
+legacy = ["h5py>=3.10,<4"]
+
+[project.scripts]
+fedtsi = "fedtsi.cli:main"
+
+[tool.setuptools]
+license-files = ["third_party/*-LICENSE", "THIRD_PARTY.md"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fedtsi*", "configs", "system", "system.flcore*", "system.utils*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+configs = ["*.yaml", "datasets/*.yaml", "methods/*.yaml", "models/*.json", "models/*.yaml", "experiments/*.yaml", "protocols/*.json", "matrices/*.yaml"]

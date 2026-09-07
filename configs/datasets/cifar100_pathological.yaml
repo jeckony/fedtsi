@@ -1,0 +1,5 @@
+extends: cifar100_dirichlet.yaml
+data:
+  dataset: Cifar100_pathological
+evaluation:
+  paper_partition: pathological

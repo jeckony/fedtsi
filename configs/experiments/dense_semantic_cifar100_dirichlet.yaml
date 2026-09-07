@@ -1,0 +1,6 @@
+extends:
+  - ../base.yaml
+  - ../datasets/cifar100_dirichlet.yaml
+  - ../methods/dense_semantic.yaml
+name: dense_semantic_cifar100_dirichlet
+description: Dense Semantic control on CIFAR-100 Dirichlet

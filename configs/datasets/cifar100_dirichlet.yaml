@@ -1,0 +1,4 @@
+extends: cifar10_dirichlet.yaml
+data:
+  dataset: Cifar100_practical
+  num_classes: 100

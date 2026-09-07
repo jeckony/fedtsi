@@ -1,0 +1,8 @@
+extends: fedtsi_cifar100_dirichlet.yaml
+name: ablation_no_soft_gate_cifar100_dirichlet
+description: No continuous gate under the common CIFAR-100 Dirichlet protocol
+method:
+  vib_ablation: no_soft_gate
+evaluation:
+  paper_table: ablation
+  paper_variant: No continuous gate

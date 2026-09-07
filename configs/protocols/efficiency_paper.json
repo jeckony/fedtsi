@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "table": "TABLE IV",
+  "description": "Current manuscript convergence and average server aggregation time on CIFAR-100 Dir(0.1)",
+  "dataset": {
+    "name": "Cifar100",
+    "partition": "dir",
+    "dirichlet_alpha": 0.1,
+    "num_classes": 100,
+    "num_clients": 20,
+    "train_ratio": 0.8,
+    "validation_ratio": 0.1,
+    "test_ratio": 0.1,
+    "partition_seed": 0,
+    "minimum_client_samples": 80,
+    "repository_layout": "/mnt/mydisk0/zhixinguangyu/jiang/federated-data/Cifar100 (raw train/test files or prepared {train,val,test}/<client_id>.npz)"
+  },
+  "training": {
+    "global_rounds": 200,
+    "join_ratio": 0.5,
+    "local_epochs": 2,
+    "batch_size": 64,
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "eval_gap": 1,
+    "latent_dim": 64,
+    "deterministic_algorithms": true,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "convergence": {
+    "metric": "validation_macro_accuracy",
+    "target_accuracy_pct": 50.0,
+    "rule": "sustained_trailing_mean",
+    "smooth_window": 5,
+    "consecutive_evaluations": 5,
+    "report_at": "confirmation",
+    "require_full_window": true,
+    "target_provenance": "Current manuscript experimental setup, PDF page 8",
+    "implementation_convention": "Exclude pre-training round 0, require a full trailing window, and report when the fifth qualifying evaluation is observed. This explicit causal convention must be compared with original paper artifacts."
+  },
+  "timing": {
+    "clock": "time.perf_counter_ns",
+    "cuda_synchronize": true,
+    "include": "server receive/deserialize-equivalent collection and aggregation/update computation",
+    "exclude": [
+      "client local training",
+      "validation and test evaluation",
+      "network latency",
+      "logging",
+      "checkpoint serialization"
+    ]
+  },
+  "required_environment": {
+    "policy": "record_only",
+    "intended_accelerator": "NVIDIA A100",
+    "require_cuda_for_default_run": true,
+    "exact_software_versions_required": false
+  },
+  "core_integrity": {
+    "policy": "record_current_require_unchanged_within_and_across_runs",
+    "exact_reference_required": false
+  },
+  "reference_core_sha256": {
+    "system/flcore/clients/clientadamaskvib.py": "531c1c6d466d2be33363a725652bef9ac793d289aa675061280a7ca6531f069a",
+    "system/flcore/servers/serveradamaskvib.py": "1732689e13189f041053b86f1de0a02660a6ca36670ca25c2403416366d1f3d1",
+    "system/flcore/trainmodel/models.py": "75abeada800111502eb6746c39bc64e82b524db9a7a4e75da2f2806b8385bccd"
+  },
+  "methods": [
+    {
+      "key": "fedproto",
+      "label": "FedProto",
+      "implementation": "local",
+      "algorithm": "FedProto",
+      "aggregation_components": [
+        "receive_protos",
+        "proto_aggregation"
+      ]
+    },
+    {
+      "key": "fedgh",
+      "label": "FedGH",
+      "implementation": "local",
+      "algorithm": "FedGH",
+      "aggregation_components": [
+        "receive_protos",
+        "train_head"
+      ]
+    },
+    {
+      "key": "fedtgp",
+      "label": "FedTGP (d=64)",
+      "implementation": "table3_adapter",
+      "algorithm": "FedTGP",
+      "lamda": 10.0,
+      "server_epochs": 100,
+      "margin_threshold": 100.0,
+      "aggregation_components": [
+        "receive_protos_and_train_tgp"
+      ],
+      "upstream": "https://github.com/TsingZ0/FedTGP"
+    },
+    {
+      "key": "fedtsi",
+      "label": "FedTSI",
+      "implementation": "local",
+      "algorithm": "FedAdaMaskVIB",
+      "vib_ablation": "full",
+      "aggregation_components": [
+        "receive_adamaskvib",
+        "aggregate_adamaskvib",
+        "aggregate_prototypes"
+      ]
+    },
+    {
+      "key": "tinyproto_ft",
+      "label": "TinyProto-FT (s=32)",
+      "implementation": "table3_adapter",
+      "algorithm": "TinyProto-FT",
+      "lamda": 1.0,
+      "server_epochs": 100,
+      "margin_threshold": 100.0,
+      "cps_dimension": 32,
+      "cps_mask_seed": 2026,
+      "aps_scale": 0.0015,
+      "aggregation_components": [
+        "receive_sparse_protos_and_train_tgp"
+      ],
+      "upstream": "https://github.com/regulationLee/TinyProto"
+    },
+    {
+      "key": "fedtopo",
+      "label": "FedTopo",
+      "implementation": "table3_adapter",
+      "algorithm": "FedTopo",
+      "lamda": 1.0,
+      "topology_scale": 1.0,
+      "topology_topk": 3,
+      "warmup_rounds": 3,
+      "relation_ema": 0.7,
+      "aggregation_components": [
+        "aggregate_relation_topology"
+      ],
+      "upstream": "https://github.com/Zhaoyang-Ma/FedTopo"
+    },
+    {
+      "key": "dense_semantic",
+      "label": "Dense Semantic",
+      "implementation": "local",
+      "algorithm": "FedAdaMaskVIB",
+      "vib_ablation": "no_participation",
+      "aggregation_components": [
+        "receive_adamaskvib",
+        "aggregate_adamaskvib",
+        "aggregate_prototypes"
+      ]
+    }
+  ],
+  "strict_reproduction": true,
+  "seed_provenance": "Explicit seeds for a new three-run reproduction; original manuscript seed IDs have not been recovered",
+  "original_paper_seeds_verified": false
+}

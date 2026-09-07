@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "table": "TABLE II",
+  "description": "Mixed-backbone model heterogeneity on CIFAR-100 Dir(0.1)",
+  "source": {
+    "file": "2027_TMC_HetFed_Su.pdf",
+    "sha256": "c46ab9ecd31e7b50620d64c7e210344eb099f69eb286e180015d77aaf0cdf762",
+    "pages": [7, 8],
+    "pdf_structure_preflight": "PASS; all three page-count signals agree at 12 pages"
+  },
+  "dataset": {
+    "name": "Cifar100",
+    "partition": "dir",
+    "dirichlet_alpha": 0.1,
+    "num_classes": 100,
+    "num_clients": 20,
+    "train_ratio": 0.8,
+    "validation_ratio": 0.1,
+    "test_ratio": 0.1,
+    "partition_seed": 0,
+    "minimum_client_samples": 80
+  },
+  "training": {
+    "global_rounds": 200,
+    "join_ratio": 0.5,
+    "local_epochs": 2,
+    "batch_size": 64,
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "eval_gap": 1,
+    "latent_dim": 64,
+    "deterministic_algorithms": true,
+    "seeds": [0]
+  },
+  "evaluation": {
+    "checkpoint": "maximum validation mean per-client accuracy over rounds 1-200; earliest tie",
+    "test": "one final evaluation at selected checkpoint",
+    "columns": ["Mean Acc. (%)", "P10 (%)", "Payload (MiB)"],
+    "payload": "cumulative bidirectional application-level bytes over all 200 training rounds / 2**20",
+    "reporting": "single-seed observation; no cross-seed standard deviation"
+  },
+  "methods": [
+    {"key": "fedtopo", "label": "FedTopo", "algorithm": "FedTopo", "lamda": 1.0, "topology_scale": 1.0, "topology_topk": 3, "warmup_rounds": 3, "relation_ema": 0.7},
+    {"key": "dense_semantic", "label": "Dense Semantic", "algorithm": "FedAdaMaskVIB", "vib_ablation": "no_participation"},
+    {"key": "fedtsi", "label": "FEDTSI", "algorithm": "FedAdaMaskVIB", "vib_ablation": "full"}
+  ]
+}

@@ -1,0 +1,15 @@
+schema_version: 1
+name: heterogeneity_legacy
+runner: heterogeneity
+description: Preserved mixed-backbone comparison, three methods, seed 0
+provenance:
+  source: table2/protocol.json at refactoring start
+  status: historical single-seed protocol; not three-run paper reproduction
+launcher:
+  methods: fedtopo,dense_semantic,fedtsi
+  seed: 0
+  gpus: "1,2,4"
+  dataset: auto
+  arch_manifest: configs/models/mixed_backbones_20.json
+  threads: 4
+  timeout_hours: 72

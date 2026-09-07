@@ -1,0 +1,5 @@
+extends:
+  - fedtsi_wisdm_paper.yaml
+  - ../methods/fedtopk.yaml
+name: fedtopk_wisdm_paper
+description: Generate a seed-specific budget with prepare-topk before execution

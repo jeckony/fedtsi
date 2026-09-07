@@ -1,0 +1,9 @@
+extends:
+  - ../base.yaml
+  - ../datasets/cifar100_pathological.yaml
+  - ../methods/fedtsi.yaml
+name: fedtsi_cifar100_pathological
+description: FedTSI on cifar100 pathological; one explicitly selected seed per run
+provenance:
+  source: 2027_TMC_HetFed_Su.pdf and existing rerun configuration
+  status: configuration extracted; full real-data numerical reproduction pending
